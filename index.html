@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fff0f4">
 <title>for bidhya ♡</title>
 <style>
-:root{--pink:#ffdce7;--pale:#fff4f6;--red:#c83f58;--wine:#8e263e;--ink:#613844;--cream:#fffaf2;--line:#f1b9c9}
+:root{--pink:#ffdce7;--pale:#fff4f6;--red:#c83f58;--wine:#8e263e;--ink:#613844;--cream:#fffaf2;--line:#f1b9c9;--muted:#935467}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font-family:"Trebuchet MS",system-ui,sans-serif;background-color:#fff0f4;background-image:radial-gradient(#eaa7ba66 1px,transparent 1px),linear-gradient(135deg,#fff4f7,#ffe2e9 55%,#fff7ee);background-size:18px 18px,cover;min-height:100vh;overflow-x:hidden}
 button{font:inherit;cursor:pointer}
@@ -48,18 +48,80 @@ h1 span{font-style:italic;color:#9e2b48}
 .letter .sign{text-align:right;color:#bd405b;font-style:italic;margin-top:13px}
 .hidden{display:none!important}
 .surprise{background:#fff0f4;border-radius:18px;padding:18px;text-align:center;border:1px dashed #e5a1b4}
-.surprise-text{font-family:Georgia,serif;font-size:21px;line-height:1.5;margin:9px 0}
+.surprise-text{font-family:Georgia,serif;font-size:18px;line-height:1.7;margin:12px 0 0}
 footer{text-align:center;font-size:11px;letter-spacing:.06em;color:#a76677;margin:23px 0 3px}
 .float{position:fixed;pointer-events:none;z-index:5;animation:floatUp 1.8s ease-out forwards;font-size:22px}
 @keyframes floatUp{0%{opacity:0;transform:translateY(10px) scale(.6) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-130px) scale(1.3) rotate(20deg)}}
+/* new additions */
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.btn{min-height:44px}
+.letter{overflow-wrap:break-word;font-size:17px}
+.bow{top:-22px;z-index:3;border:0;background:none;padding:4px 10px;line-height:1;min-width:64px;min-height:52px}
+.bow.tapped{animation:wiggle .4s}
+.bow-dots{display:flex;justify-content:center;gap:6px;margin-top:4px}
+.bow-dots i{width:7px;height:7px;border-radius:50%;border:1px solid var(--red)}
+.bow-dots i.on{background:var(--red)}
+.secret{background:#fff6e3;border:1.5px solid #e8bd76;border-radius:16px;padding:16px;margin-top:14px;text-align:center;font-family:Georgia,serif;line-height:1.7;animation:pop .4s ease-out}
+.secret strong{display:block;color:var(--wine);font-weight:normal;font-size:20px;margin-bottom:5px}
+.welcome{position:fixed;inset:0;z-index:20;display:flex;overflow-y:auto;padding:20px;background:#fff0f4 radial-gradient(#eaa7ba66 1px,transparent 1px);background-size:18px 18px}
+.welcome-card{margin:auto;width:100%;max-width:380px;text-align:center;background:var(--cream);border:2px solid #f6c6d2;border-radius:28px;box-shadow:0 8px 0 #e9a8b866;padding:26px 20px}
+.welcome-card h2{font-family:Georgia,serif;font-weight:normal;color:var(--red);font-size:30px;margin:8px 0}
+.welcome-card p{line-height:1.6;margin:0 0 18px}
+.choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.choices .btn{min-width:112px}
+.kitten{width:132px;height:118px;display:block;margin:0 auto;animation:bob 3s ease-in-out infinite}
+.gift{border:0;background:none;width:170px;height:165px;position:relative;margin:6px auto 0;display:block}
+.gift span{position:absolute;display:block}
+.gift .box{left:25px;bottom:8px;width:120px;height:86px;border-radius:6px 6px 16px 16px;background:linear-gradient(90deg,transparent 50px,var(--cream) 50px 70px,transparent 70px),#f3a9bc}
+.gift .lid{left:17px;top:46px;width:136px;height:28px;border-radius:8px;background:linear-gradient(90deg,transparent 58px,var(--cream) 58px 78px,transparent 78px),#e98ba3;transition:transform .45s;z-index:1}
+.gift .ribbon{left:0;right:0;top:8px;font-size:42px;line-height:1;transition:transform .45s;z-index:2}
+.gift.open .lid{transform:translate(-8px,-30px) rotate(-13deg)}
+.gift.open .ribbon{transform:translate(-20px,-6px) rotate(-18deg)}
+.gift.open::after{content:"💗";position:absolute;left:0;right:0;top:40px;font-size:34px;animation:pop .5s ease-out}
+.reveal{margin-top:14px;animation:pop .45s ease-out}
+.card{background:#fff;border:1.5px solid #f4c3cf;border-radius:16px;padding:16px 14px;box-shadow:0 3px 0 #f3d2da}
+.artist{display:block}
+.artist+.artist{margin-top:12px}
+.artist strong{color:#9d304a;font-family:Georgia,serif;font-size:20px;font-weight:normal}
+.artist p{margin:4px 0 12px;font-size:13px;line-height:1.5}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border-radius:999px;border:1px solid #edb0bf;background:var(--pale);color:var(--wine);text-decoration:none;font-size:13px;font-weight:700}
+.quiz{text-align:center}
+.quiz .q{font-family:Georgia,serif;font-size:20px;line-height:1.45;margin:8px 0 18px}
+.reaction{margin:18px 0 14px;background:var(--pale);border-radius:14px;padding:14px;line-height:1.6}
+.reaction .face{display:block;font-size:42px;animation:pop .4s ease-out}
+.quiz .choices .btn[aria-pressed="true"]{outline:3px solid #e8a0b3;outline-offset:2px}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes wiggle{25%{rotate:-12deg}75%{rotate:12deg}}
 @media(min-width:560px){.sheet{padding:34px 34px 28px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.note{padding:20px 23px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="welcome hidden" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+<div class="welcome-card">
+<svg class="kitten" viewBox="0 0 132 118" aria-hidden="true">
+<path d="M24 52 26 8 58 30ZM108 52 106 8 74 30Z" fill="#fffaf2" stroke="#8e263e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M32 36 33 20 47 30ZM100 36 99 20 85 30Z" fill="#f3a9bc"/>
+<ellipse cx="66" cy="68" rx="48" ry="42" fill="#fffaf2" stroke="#8e263e" stroke-width="3"/>
+<circle cx="48" cy="64" r="5" fill="#613844"/><circle cx="84" cy="64" r="5" fill="#613844"/>
+<ellipse cx="36" cy="78" rx="8" ry="5" fill="#f8c3cf"/><ellipse cx="96" cy="78" rx="8" ry="5" fill="#f8c3cf"/>
+<path d="m61 74h10l-5 6zM66 80q-4 8-11 3M66 80q4 8 11 3M28 70 6 66M28 84 8 90M104 70l22-4M104 84l20 6" fill="none" stroke="#8e263e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M92 25 76 14v24zM92 25l16-11v24z" fill="#c83f58"/><circle cx="92" cy="26" r="6" fill="#8e263e"/>
+</svg>
+<h2 id="welcomeTitle">hi nana ♡</h2>
+<p id="welcomeText" aria-live="polite">a very small kitten is guarding a new year scrapbook for u. wanna peek?</p>
+<div class="choices"><button class="btn" id="welcomeYes">yes ♡</button><button class="btn secondary" id="welcomeNo">no</button></div>
+</div>
+</div>
 <main class="page">
 <div class="tape"></div><div class="tape right"></div>
 <article class="sheet">
+<button class="bow" id="bow" aria-label="decorative bow">🎀</button>
+<div class="bow-dots" id="bowDots" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="secret hidden" id="secret" role="status"><strong>🔓 secret unlocked</strong>u found the hidden bow, nana. here's the secret: i hope this year gives u lots of little moments that feel as soft as this one. ♡</div>
 <div class="header">
 <div class="kicker">a tiny new year scrapbook · 2027</div>
 <h1>happy new year,<br><span>bidhya ♡</span></h1>
@@ -97,7 +159,45 @@ footer{text-align:center;font-size:11px;letter-spacing:.06em;color:#a76677;margi
 <button class="btn" id="openLetter">open your letter ♡</button></div>
 <div id="letter" class="letter hidden" style="margin-top:16px">my love nana, happy new yearrr ♡
 
-i don't think u realise how much happiness u bring into my life just by being in it. and honestly, if there's one thing i want u to carry with u into this new year, it's the knowledge that u are so, so precious to me. i hope 2027 gives u reasons to smile even on the days when everything feels a little too much, and i hope it brings peace to the parts of ur heart that u don't know how to put into words. may u heal from all the things u've kept to urself, from all the moments u had to pretend u were okay when u weren't, and from all the little things that hurt u more than u let anyone know. u don't always have to be strong, nana. u don't have to have everything figured out, and u don't have to hide the parts of u that aren't doing so well. i hope this year reminds u that even on ur worst days, u are still just as worthy of love, happiness, patience and all the beautiful things life has to offer. i wanna see u achieve the things u dream about, watch u become the person u wanna be, and see that beautiful smile of urs have a hundred more reasons to exist. and whenever life gets difficult, i hope u remember that there's someone who thinks the world of u, someone who's genuinely grateful that u exist. i can't promise that every day of this year will be perfect, but i can promise that what u mean to me isn't something i take lightly. thank u for being my nana, for the happiness u give me, and for being someone i get to love in this lifetime. if i could wish one thing for u above everything else, it would be for u to see urself the way i see u, because maybe then u'd understand why u're so special to me. please keep smiling, keep dreaming, and keep being the person u are. i hope 2027 is gentle with ur heart, kinder to ur mind, and full of moments that make u think, "maybe life really is beautiful." and no matter how much this year changes, i hope u never forget how precious u are to me. happy new year, my love nana. i love u more than these little words could ever properly explain. ♡<div class="sign">forever your person, ♡</div></div>
+i don't think u realise how much happiness u bring into my life just by being in it. and honestly, if there's one thing i want u to carry with u into this new year, it's the knowledge that u are so, so precious to me.
+
+i hope 2027 gives u reasons to smile even on the days when everything feels a little too much, and i hope it brings peace to the parts of ur heart that u don't know how to put into words. may u heal from all the things u've kept to urself, from all the moments u had to pretend u were okay when u weren't, and from all the little things that hurt u more than u let anyone know.
+
+u don't always have to be strong, nana. u don't have to have everything figured out, and u don't have to hide the parts of u that aren't doing so well. i hope this year reminds u that even on ur worst days, u are still just as worthy of love, happiness, patience and all the beautiful things life has to offer.
+
+i wanna see u achieve the things u dream about, watch u become the person u wanna be, and see that beautiful smile of urs have a hundred more reasons to exist. and whenever life gets difficult, i hope u remember that there's someone who thinks the world of u, someone who's genuinely grateful that u exist. i can't promise that every day of this year will be perfect, but i can promise that what u mean to me isn't something i take lightly.
+
+thank u for being my nana, for the happiness u give me, and for being someone i get to love in this lifetime. if i could wish one thing for u above everything else, it would be for u to see urself the way i see u, because maybe then u'd understand why u're so special to me.
+
+please keep smiling, keep dreaming, and keep being the person u are. i hope 2027 is gentle with ur heart, kinder to ur mind, and full of moments that make u think, "maybe life really is beautiful." and no matter how much this year changes, i hope u never forget how precious u are to me.
+
+happy new year, my love nana. i love u more than these little words could ever properly explain. ♡<div class="sign">forever your person, ♡</div></div>
+</section>
+
+<section class="section center" id="giftSection">
+<div class="section-head" style="justify-content:center"><h2 class="section-title">a little gift</h2></div>
+<p class="tiny">tap the box to open it</p>
+<button class="gift" id="gift" aria-label="open the gift" aria-expanded="false"><span class="ribbon">🎀</span><span class="lid"></span><span class="box"></span></button>
+<div class="card reveal hidden" id="giftText" role="status"><strong>happy 2027, nana ✨</strong><p style="line-height:1.7;margin:8px 0 0">inside: one pocketful of new year wishes. may u have good songs, sleepy cats, fun badminton games, pretty spider lilies, and many reasons to smile. 🌺🐈🏸</p></div>
+</section>
+
+<section class="section" id="music">
+<div class="section-head"><span>🎶</span><div><h2 class="section-title">music corner</h2><p class="section-subtitle">tap a link to listen ♡</p></div></div>
+<div class="card artist"><strong>cortis ♡</strong><p>especially martin, of course.</p><div class="links"><a href="https://open.spotify.com/search/CORTIS" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a href="https://music.youtube.com/search?q=CORTIS" target="_blank" rel="noopener noreferrer">YouTube Music ↗</a></div></div>
+<div class="card artist"><strong>martin corner 🎧</strong><p>a little extra search, just for him.</p><div class="links"><a href="https://open.spotify.com/search/CORTIS%20Martin" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a href="https://music.youtube.com/search?q=CORTIS%20Martin" target="_blank" rel="noopener noreferrer">YouTube Music ↗</a></div></div>
+<div class="card artist"><strong>ateez 🏴‍☠️</strong><p>for when u want some big energy.</p><div class="links"><a href="https://open.spotify.com/search/ATEEZ" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a href="https://music.youtube.com/search?q=ATEEZ" target="_blank" rel="noopener noreferrer">YouTube Music ↗</a></div></div>
+<div class="card artist"><strong>lana del rey 🌹</strong><p>for soft, dreamy, late-night moods.</p><div class="links"><a href="https://open.spotify.com/search/Lana%20Del%20Rey" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a href="https://music.youtube.com/search?q=Lana%20Del%20Rey" target="_blank" rel="noopener noreferrer">YouTube Music ↗</a></div></div>
+</section>
+
+<section class="section" id="quizSection">
+<div class="section-head"><span>🐱</span><div><h2 class="section-title">the kitten quiz</h2><p class="section-subtitle">8 very serious questions. any answer is okay ♡</p></div></div>
+<div class="card quiz">
+<div class="tiny" id="quizCount"></div>
+<p class="q" id="quizQ"></p>
+<div class="choices" id="quizChoices"><button class="btn" id="quizYes">yes</button><button class="btn secondary" id="quizNo">no</button></div>
+<div aria-live="polite"><div class="reaction hidden" id="reaction"><span class="face" id="face"></span><span id="reactText"></span></div></div>
+<button class="btn hidden" id="quizNext">next question →</button>
+</div>
 </section>
 
 <section class="section">
@@ -111,7 +211,7 @@ i don't think u realise how much happiness u bring into my life just by being in
 if 2027 ever gets too heavy, come back to this little moment and remember that somewhere in this world, there's a heart that is so, so happy it found u. u don't have to earn ur place in my life by being happy all the time. just be u, okay? that's already someone worth loving. happy new year, nana. here's to another year of u being my favourite person. ♡</div>
 </div>
 </section>
-<footer>made with care, just for bidhya · 01.01.2027</footer>
+<footer>made with care, just for my nana</footer>
 </article>
 </main>
 <script>
@@ -122,6 +222,74 @@ const openBtn=document.getElementById('openLetter'), letter=document.getElementB
 function open(){letter.classList.remove('hidden');openBtn.classList.add('hidden');envelope.textContent='💗';hearts()}
 openBtn.addEventListener('click',open);envelope.addEventListener('click',()=>{if(letter.classList.contains('hidden'))open();else hearts()});
 document.getElementById('surpriseBtn').addEventListener('click',()=>{const el=document.getElementById('surpriseText');el.classList.toggle('hidden');hearts();});
+
+const $=id=>document.getElementById(id);
+
+// welcome screen
+const welcome=$('welcome'), page=document.querySelector('.page');
+function enter(){welcome.classList.add('hidden');page.inert=false;document.body.style.overflow='';window.scrollTo(0,0);hearts()}
+welcome.classList.remove('hidden');page.inert=true;document.body.style.overflow='hidden';
+$('welcomeYes').addEventListener('click',enter);
+$('welcomeNo').addEventListener('click',()=>{
+ $('welcomeText').textContent="that's totally okay. no rush at all. the kitten will nap here, and u can close this page or peek whenever u like ♡";
+ $('welcomeYes').textContent='peek now';
+ $('welcomeNo').classList.add('hidden');
+});
+
+// gift
+$('gift').addEventListener('click',()=>{
+ const g=$('gift'), isOpen=g.classList.toggle('open');
+ g.setAttribute('aria-expanded',isOpen);g.setAttribute('aria-label',isOpen?'close the gift':'open the gift');
+ $('giftText').classList.toggle('hidden',!isOpen);
+ if(isOpen)hearts();
+});
+
+// secret bow
+let taps=0;
+$('bow').addEventListener('click',()=>{
+ const b=$('bow');b.classList.remove('tapped');void b.offsetWidth;b.classList.add('tapped');
+ if(taps>=3){$('secret').classList.toggle('hidden');return}
+ taps++;
+ $('bowDots').children[taps-1].classList.add('on');
+ if(taps===3){$('secret').classList.remove('hidden');b.textContent='💝';hearts()}
+});
+
+// kitten quiz: [question, yes face, yes reaction, no face, no reaction]
+const quiz=[
+ ["do u secretly think u're the cuter one?",'😼',"confidence! the kitten respects it and is taking notes.",'🙀',"modest?! the kitten demands a second opinion from a mirror."],
+ ["would u steal the last bite of my snack?",'😹',"a snack bandit! the kitten is now guarding its treats.",'😇',"an angel. the kitten is suspicious, but impressed."],
+ ["do i get to be a little annoying in 2027?",'😸',"permission noted. the kitten suggests small, polite doses.",'😌',"noted! annoying mode: off. the kitten will supervise."],
+ ["would u send me a random cat picture?",'😻',"the kitten has cleared space for this very important delivery.",'🐈',"fair. cat pictures are precious. keep your collection safe."],
+ ["if we play badminton, are u planning to destroy me?",'😾',"ruthless. the kitten is hiding the shuttlecock.",'😽',"mercy! the kitten will still keep an eye on that smash."],
+ ["should i be allowed to hear about your newest song obsession?",'🎧',"yay! the kitten has put on its tiny listening ears.",'🤫',"top secret playlist. the kitten completely understands."],
+ ["do u ever act sleepy just like a cat?",'😴',"nap champion detected. the kitten offers you a warm blanket.",'👀',"wide awake, apparently. the kitten will take your nap instead."],
+ ["did this quiz make u smile even a tiny bit?",'🥳',"mission success! the kitten is doing a little happy dance.",'🫶',"that's okay! the kitten will work on its jokes."]
+];
+let at=0;
+function showQuestion(){
+ $('quizCount').textContent='question '+(at+1)+' of '+quiz.length;
+ $('quizQ').textContent=quiz[at][0];
+ $('quizChoices').classList.remove('hidden');
+ $('reaction').classList.add('hidden');$('quizNext').classList.add('hidden');
+ $('quizYes').setAttribute('aria-pressed','false');$('quizNo').setAttribute('aria-pressed','false');
+}
+function answer(yes){
+ $('quizYes').setAttribute('aria-pressed',yes);$('quizNo').setAttribute('aria-pressed',!yes);
+ $('face').textContent=quiz[at][yes?1:3];$('reactText').textContent=quiz[at][yes?2:4];
+ $('reaction').classList.remove('hidden');
+ $('quizNext').textContent=at===quiz.length-1?'finish ♡':'next question →';
+ $('quizNext').classList.remove('hidden');
+}
+$('quizYes').addEventListener('click',()=>answer(true));
+$('quizNo').addEventListener('click',()=>answer(false));
+$('quizNext').addEventListener('click',()=>{
+ if(at<quiz.length-1){at++;showQuestion()}
+ else if(at===quiz.length-1){
+  at++;$('quizCount').textContent='all done';$('quizQ').textContent='the kitten thanks u for your very scientific answers ♡';
+  $('quizChoices').classList.add('hidden');$('reaction').classList.add('hidden');$('quizNext').textContent='play again';
+ }else{at=0;showQuestion()}
+});
+showQuestion();
 </script>
 </body>
 </html>
