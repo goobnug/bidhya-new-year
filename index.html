@@ -95,6 +95,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--wine);outline-offse
 @keyframes bob{50%{transform:translateY(-5px)}}
 @keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
 @keyframes wiggle{25%{rotate:-12deg}75%{rotate:12deg}}
+.gate .welcome-card{margin:0 auto}
+.gate .kitten{width:96px;height:86px}
+.gate .section-head{justify-content:center;text-align:left}
+#mood{font-size:34px}
+.gate .q{min-height:96px;display:flex;align-items:center;justify-content:center}
+#quizBar{width:100%;height:10px;accent-color:var(--red)}
+.party{font-size:30px;margin-top:6px}
+.welcome:not(.hidden),.page:not(.hidden){animation:fadeIn .5s ease-out}
+.float{z-index:30}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media(min-width:560px){.sheet{padding:34px 34px 28px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.note{padding:20px 23px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -116,7 +126,48 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--wine);outline-offse
 <div class="choices"><button class="btn" id="welcomeYes">yes ♡</button><button class="btn secondary" id="welcomeNo">no</button></div>
 </div>
 </div>
-<main class="page">
+<div class="welcome gate hidden" id="quizGate">
+<section class="welcome-card" id="quizSection">
+<svg class="kitten" viewBox="0 0 132 118" aria-hidden="true">
+<path d="M24 52 26 8 58 30ZM108 52 106 8 74 30Z" fill="#fffaf2" stroke="#8e263e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M32 36 33 20 47 30ZM100 36 99 20 85 30Z" fill="#f3a9bc"/>
+<ellipse cx="66" cy="68" rx="48" ry="42" fill="#fffaf2" stroke="#8e263e" stroke-width="3"/>
+<circle cx="48" cy="64" r="5" fill="#613844"/><circle cx="84" cy="64" r="5" fill="#613844"/>
+<ellipse cx="36" cy="78" rx="8" ry="5" fill="#f8c3cf"/><ellipse cx="96" cy="78" rx="8" ry="5" fill="#f8c3cf"/>
+<path d="m61 74h10l-5 6zM66 80q-4 8-11 3M66 80q4 8 11 3M28 70 6 66M28 84 8 90M104 70l22-4M104 84l20 6" fill="none" stroke="#8e263e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M92 25 76 14v24zM92 25l16-11v24z" fill="#c83f58"/><circle cx="92" cy="26" r="6" fill="#8e263e"/>
+</svg>
+<div class="section-head"><span>🐱</span><div><h2 class="section-title">the kitten quiz</h2><p class="section-subtitle">8 very serious questions. any answer is okay ♡</p></div></div>
+<div class="quiz">
+<div class="tiny" id="quizCount" aria-live="polite"></div>
+<progress id="quizBar" max="8" value="0" aria-label="quiz progress"></progress>
+<div id="mood" aria-hidden="true">🐱</div>
+<p class="q" id="quizQ" aria-live="polite"></p>
+<div class="choices" id="quizChoices"><button class="btn" id="quizYes">yes</button><button class="btn secondary" id="quizNo">no</button></div>
+<div aria-live="polite"><div class="reaction hidden" id="reaction"><span class="face" id="face"></span><span id="reactText"></span></div></div>
+</div>
+</section>
+</div>
+<div class="welcome hidden" id="done">
+<div class="welcome-card">
+<svg class="kitten" viewBox="0 0 132 118" aria-hidden="true">
+<path d="M24 52 26 8 58 30ZM108 52 106 8 74 30Z" fill="#fffaf2" stroke="#8e263e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M32 36 33 20 47 30ZM100 36 99 20 85 30Z" fill="#f3a9bc"/>
+<ellipse cx="66" cy="68" rx="48" ry="42" fill="#fffaf2" stroke="#8e263e" stroke-width="3"/>
+<circle cx="48" cy="64" r="5" fill="#613844"/><circle cx="84" cy="64" r="5" fill="#613844"/>
+<ellipse cx="36" cy="78" rx="8" ry="5" fill="#f8c3cf"/><ellipse cx="96" cy="78" rx="8" ry="5" fill="#f8c3cf"/>
+<path d="m61 74h10l-5 6zM66 80q-4 8-11 3M66 80q4 8 11 3M28 70 6 66M28 84 8 90M104 70l22-4M104 84l20 6" fill="none" stroke="#8e263e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M92 25 76 14v24zM92 25l16-11v24z" fill="#c83f58"/><circle cx="92" cy="26" r="6" fill="#8e263e"/>
+</svg>
+<div class="party" aria-hidden="true">🎉 💗 🎀</div>
+<h2 id="doneTitle" tabindex="-1">happy new year, nana ♡</h2>
+<p>the kitten is doing its happiest little dance. u made it through all 8 questions!</p>
+<p class="tiny" id="doneText"></p>
+<button class="btn" id="unlock">open your little surprises ♡</button>
+</div>
+</div>
+<noscript><p style="text-align:center;padding:40px 20px">this scrapbook needs javascript. please open the file in a web browser ♡</p></noscript>
+<main class="page hidden">
 <div class="tape"></div><div class="tape right"></div>
 <article class="sheet">
 <button class="bow" id="bow" aria-label="decorative bow">🎀</button>
@@ -189,17 +240,6 @@ happy new year, my love nana. i love u more than these little words could ever p
 <div class="card artist"><strong>lana del rey 🌹</strong><p>for soft, dreamy, late-night moods.</p><div class="links"><a href="https://open.spotify.com/search/Lana%20Del%20Rey" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a href="https://music.youtube.com/search?q=Lana%20Del%20Rey" target="_blank" rel="noopener noreferrer">YouTube Music ↗</a></div></div>
 </section>
 
-<section class="section" id="quizSection">
-<div class="section-head"><span>🐱</span><div><h2 class="section-title">the kitten quiz</h2><p class="section-subtitle">8 very serious questions. any answer is okay ♡</p></div></div>
-<div class="card quiz">
-<div class="tiny" id="quizCount"></div>
-<p class="q" id="quizQ"></p>
-<div class="choices" id="quizChoices"><button class="btn" id="quizYes">yes</button><button class="btn secondary" id="quizNo">no</button></div>
-<div aria-live="polite"><div class="reaction hidden" id="reaction"><span class="face" id="face"></span><span id="reactText"></span></div></div>
-<button class="btn hidden" id="quizNext">next question →</button>
-</div>
-</section>
-
 <section class="section">
 <div class="surprise">
 <div style="font-size:30px">🎀 💗 🐾</div>
@@ -225,16 +265,22 @@ document.getElementById('surpriseBtn').addEventListener('click',()=>{const el=do
 
 const $=id=>document.getElementById(id);
 
-// welcome screen
+// screen flow: welcome -> quiz -> celebration -> scrapbook
 const welcome=$('welcome'), page=document.querySelector('.page');
-function enter(){welcome.classList.add('hidden');page.inert=false;document.body.style.overflow='';window.scrollTo(0,0);hearts()}
-welcome.classList.remove('hidden');page.inert=true;document.body.style.overflow='hidden';
-$('welcomeYes').addEventListener('click',enter);
-$('welcomeNo').addEventListener('click',()=>{
- $('welcomeText').textContent="that's totally okay. no rush at all. the kitten will nap here, and u can close this page or peek whenever u like ♡";
- $('welcomeYes').textContent='peek now';
- $('welcomeNo').classList.add('hidden');
-});
+function show(screen){
+ for(const el of [welcome,$('quizGate'),$('done'),page])el.classList.toggle('hidden',el!==screen);
+ window.scrollTo(0,0);screen.scrollTop=0;
+}
+show(welcome);
+$('welcomeYes').addEventListener('click',()=>{show($('quizGate'));hearts()});
+const welcomeLines=[
+ "that's okay, no rush. the kitten will pretend it wasn't waiting by the door. 🐱",
+ "noted! the kitten is casually rearranging its bows. 🎀",
+ "no worries. this kitten has a very busy schedule of napping. 😴",
+ "take your time. the scrapbook isn't going anywhere. ♡"
+];
+let welcomeCount=0;
+$('welcomeNo').addEventListener('click',()=>{$('welcomeText').textContent=welcomeLines[welcomeCount++%welcomeLines.length]});
 
 // gift
 $('gift').addEventListener('click',()=>{
@@ -256,7 +302,7 @@ $('bow').addEventListener('click',()=>{
 
 // kitten quiz: [question, yes face, yes reaction, no face, no reaction]
 const quiz=[
- ["do u secretly think u're the cuter one?",'😼',"confidence! the kitten respects it and is taking notes.",'🙀',"modest?! the kitten demands a second opinion from a mirror."],
+ ["do you still love me? ♡",'😻',"YES?! the kitten is doing a very fancy happy spin.",'',''],
  ["would u steal the last bite of my snack?",'😹',"a snack bandit! the kitten is now guarding its treats.",'😇',"an angel. the kitten is suspicious, but impressed."],
  ["do i get to be a little annoying in 2027?",'😸',"permission noted. the kitten suggests small, polite doses.",'😌',"noted! annoying mode: off. the kitten will supervise."],
  ["would u send me a random cat picture?",'😻',"the kitten has cleared space for this very important delivery.",'🐈',"fair. cat pictures are precious. keep your collection safe."],
@@ -265,30 +311,72 @@ const quiz=[
  ["do u ever act sleepy just like a cat?",'😴',"nap champion detected. the kitten offers you a warm blanket.",'👀',"wide awake, apparently. the kitten will take your nap instead."],
  ["did this quiz make u smile even a tiny bit?",'🥳',"mission success! the kitten is doing a little happy dance.",'🫶',"that's okay! the kitten will work on its jokes."]
 ];
-let at=0;
-function showQuestion(){
- $('quizCount').textContent='question '+(at+1)+' of '+quiz.length;
- $('quizQ').textContent=quiz[at][0];
- $('quizChoices').classList.remove('hidden');
- $('reaction').classList.add('hidden');$('quizNext').classList.add('hidden');
- $('quizYes').setAttribute('aria-pressed','false');$('quizNo').setAttribute('aria-pressed','false');
+// teasing messages for "no", one list per question, getting more dramatic
+const teases=[
+ ["NANAAA, YOU'RE DOING THIS TO ME? 😾", "you sure about that? 😿", "nana, think about your answer one more time. 🥹", "WAIT SO YOU DON'T LOVE ME ANYMORE?? 😭", "NANA. THIS IS YOUR FINAL-final chance. 😭", "EXCUSE ME??? 🥹🐾", "nana. blink twice if someone stole your phone.", "NAH YOU REALLY CLICKED NO 😭", "i shall remember this betrayal for approximately 3 seconds. 🐈", "hello?? is this the right nana? 🔍🐱"],
+ ["oh? suddenly u're a snack saint? 😹","the crumbs tell a different story, ma'am.","detective kitten has opened the Last Bite Files.","nana, there is a tiny magnifying glass on u now.","THE SNACK COURT IS IN SESSION. think carefully. 🍪"],
+ ["NAH u really clicked no 😭","but i prepared such high quality annoying.","the kitten would like to speak to your manager.","one tiny poke per business day. final offer!","the kitten is now lying on the floor. very annoyingly. 🐈"],
+ ["not even a blurry one?? 🙀","the cats have been practising their poses all year.","one loaf-shaped cat. that's all the kitten asks.","the kitten is filing a tiny complaint.","BREAKING NEWS: local kitten awaits cat picture by the window. 📸"],
+ ["mercy?? from u?? suspicious. 😼","nana, i saw u eyeing that shuttlecock.","the kitten does not believe this innocent act.","so that warm-up stretch was for nothing, hmm?","the kitten has put on a helmet just in case. 🏸"],
+ ["EXCUSE ME??? i have my listening ears on 🥺","not one tiny song title? not even a hint?","the kitten is pressing its ear against the playlist.","one more chance to reconsider your crimes, ma'am.","the kitten will now perform the song it imagines. meow. MEOW. 🎤"],
+ ["ma'am, was that a yawn i just saw? 😴","the blanket burrito would like to testify.","nana. blink twice. slowly. like a cat. aha.","the kitten has photos of a suspiciously cosy pillow.","the Nap Council is SHOCKED by these lies. 💤"],
+ ["not even a teeny one? 😿","the kitten saw that corner of your mouth.","rude!! i did my best whiskers for this.","the kitten is attempting its emergency silly dance.","i shall remember this betrayal for approximately 3 seconds. 🐈"]
+];
+const extras=["i'm giving you another chance, be serious. 🐈", "girl, you're actually standing by that answer? 💀", "the kitten would like to appeal this decision. 😾", "what if i ask really, really nicely? 🥺", "okay, but what if you reconsidered? 👉👈", "you're enjoying this way too much, aren't you? 😿", "i cannot believe this is how my new year is starting. 💔", "one tiny yes wouldn't hurt, would it? 🐾", "the kitten is requesting a recount. IMMEDIATELY. 😾", "hold on. the kitten dropped its tiny glasses. say that again? 👓", "sorry, the kitten only heard 'meow'. try again? 🙀", "the whisker committee does not recognise that button. 📋", "plot twist!! the kitten did not see that coming. 🎬", "ma'am, this is a kitten establishment. 🎀", "the kitten is now dramatically staring out a window. 🌧️", "bestie, your thumb slipped. surely. 👀", "loading a bigger pair of puppy eyes... on a kitten. 🥺", "a formal hiss has been drafted. it's very small. 😼", "the kitten knocked a cup off the table in protest. ☕", "have u considered the other button? it's so pretty. ✨", "the jury of three sleepy cats is confused. 🐈", "interesting choice. WRONG kitten energy, but interesting. 🧐"];
+const teaseFaces=['🙀','😾','😿','🙈','😹'];
+let at=0, noCount=0, lastYes=0, bag=[], recent=[];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// shuffled bag of lines for the current question; refills forever, skipping recent ones
+function nextLine(){
+ if(!bag.length){
+  bag=[...teases[at],...extras].filter(t=>!recent.includes(t));
+  for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+ }
+ const line=bag.pop();
+ recent.push(line);if(recent.length>10)recent.shift();
+ return line;
 }
-function answer(yes){
- $('quizYes').setAttribute('aria-pressed',yes);$('quizNo').setAttribute('aria-pressed',!yes);
- $('face').textContent=quiz[at][yes?1:3];$('reactText').textContent=quiz[at][yes?2:4];
+function swapQuestion(text){
+ $('quizQ').textContent=text;
+ if(!still&&$('quizQ').animate)$('quizQ').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:250});
+}
+function react(face,text,moves){
+ $('face').textContent=face;$('reactText').textContent=text;
  $('reaction').classList.remove('hidden');
- $('quizNext').textContent=at===quiz.length-1?'finish ♡':'next question →';
- $('quizNext').classList.remove('hidden');
+ if(moves&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&$('face').animate)$('face').animate(moves,{duration:450});
 }
-$('quizYes').addEventListener('click',()=>answer(true));
-$('quizNo').addEventListener('click',()=>answer(false));
-$('quizNext').addEventListener('click',()=>{
- if(at<quiz.length-1){at++;showQuestion()}
- else if(at===quiz.length-1){
-  at++;$('quizCount').textContent='all done';$('quizQ').textContent='the kitten thanks u for your very scientific answers ♡';
-  $('quizChoices').classList.add('hidden');$('reaction').classList.add('hidden');$('quizNext').textContent='play again';
- }else{at=0;showQuestion()}
+function showQuestion(){
+ noCount=0;bag=[];recent=[];
+ $('mood').textContent='🐱';
+ $('quizCount').textContent='question '+(at+1)+'/'+quiz.length;
+ $('quizBar').value=at+1;
+ swapQuestion(quiz[at][0]);
+ $('quizChoices').classList.remove('hidden');
+ $('reaction').classList.add('hidden');
+}
+$('quizYes').addEventListener('click',()=>{
+ if(at>=quiz.length||Date.now()-lastYes<350)return; // ignore accidental double taps
+ lastYes=Date.now();
+ const [,face,text]=quiz[at];
+ at++;
+ if(at<quiz.length){
+  showQuestion();
+  react(face,text,[{transform:'translateY(0)'},{transform:'translateY(-12px) scale(1.2)'},{transform:'translateY(0)'}]);
+ }else{
+  $('doneText').textContent=face+' '+text;
+  show($('done'));$('doneTitle').focus({preventScroll:true});hearts();
+ }
 });
+$('quizNo').addEventListener('click',()=>{
+ if(at>=quiz.length)return;
+ $('reaction').classList.add('hidden');
+ swapQuestion(nextLine());
+ $('mood').textContent=teaseFaces[noCount%teaseFaces.length];
+ const tilt=Math.min(8+noCount*4,24);
+ if(!still&&$('mood').animate)$('mood').animate([{transform:'rotate(0)'},{transform:`rotate(-${tilt}deg)`},{transform:`rotate(${tilt}deg)`},{transform:'rotate(0)'}],{duration:450});
+ noCount++;
+});
+$('unlock').addEventListener('click',()=>{if(at<quiz.length)return;show(page);hearts()});
 showQuestion();
 </script>
 </body>
